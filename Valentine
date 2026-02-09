@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelvin 💗 Favour</title>
+
+<style>
+body {
+    background: #ffb6c1;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    background: rgba(255,255,255,0.9);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+.buttons {
+    margin-top: 20px;
+    position: relative;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background: #ddd;
+    color: #333;
+    position: absolute;
+}
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    width: 85%;
+    max-width: 350px;
+}
+
+.popup-content img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-110vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Favour 💕</h1>
+    <h2>Will you be my Valentine? 💌</h2>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClicked()">YES 💗</button>
+        <button id="noBtn" onclick="noClicked()">NO 😒</button>
+    </div>
+</div>
+
+<!-- YES POPUP -->
+<div class="popup" id="yesPopup">
+    <div class="popup-content">
+        <h2>Yay, she said yes 🥹💖</h2>
+        <p>
+            I just wanted to do this for you to brighten up your day — and hopefully Valentine’s Day too.<br><br>
+            You honestly make me smile even when I don’t want to, and that’s why whenever we call and I was angry about you not texting, I end up saying <em>“it’s fine”</em> lol.<br><br>
+            I really enjoy talking to you, and I just wanted you to know that you matter more than you probably realize.<br><br>
+            Happy Valentine’s 💕<br><br>
+            — Kelvin
+        </p>
+        <br>
+        <button onclick="closePopups()">Close 💗</button>
+    </div>
+</div>
+
+<!-- MEME POPUP -->
+<div class="popup" id="memePopup">
+    <div class="popup-content">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCMRXhpZgAATU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAIdpAAQAAAABAAAAWgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAABKqgAwAEAAAAAQAABgAAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/AABEIBgAEqgMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2wBDAAEBAQEBAQIBAQIDAgICAwQDAwMDBAUEBAQEBAUGBQUFBQUFBgYGBgYGBgYHBwcHBwcICAgICAkJC" alt="Don’t play with me cat">
+        <p><strong>Don’t play with me 😭🔫</strong></p>
+        <br>
+        <button onclick="closePopups()">OK OK 😭</button>
+    </div>
+</div>
+
+<script>
+let noCount = 0;
+
+function noClicked() {
+    noCount++;
+
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.left = Math.random() * 200 - 100 + "px";
+    noBtn.style.top = Math.random() * 100 + "px";
+
+    if (noCount >= 5) {
+        document.getElementById("memePopup").style.display = "flex";
+    }
+}
+
+function yesClicked() {
+    document.getElementById("yesPopup").style.display = "flex";
+}
+
+function closePopups() {
+    document.getElementById("yesPopup").style.display = "none";
+    document.getElementById("memePopup").style.display = "none";
+}
+
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 400);
+</script>
+
+</body>
+</html>
